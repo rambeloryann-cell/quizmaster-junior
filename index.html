@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QuizMaster Junior — Quiz éducatif pour enfants et adolescents de 7 à 15 ans">
+  <meta name="theme-color" content="#6C5CE7">
+  <title>QuizMaster Junior</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <link rel="stylesheet" href="css/results.css">
+  <link rel="stylesheet" href="css/review.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a class="navbar-brand" id="navbarBrand">
+      <div class="logo">Q</div>
+      <span class="brand-text">QuizMaster Junior</span>
+    </a>
+    <button class="nav-home-btn" id="navHomeBtn">🏠 Accueil</button>
+  </nav>
+
+  <div class="container">
+    <!-- PAGE: ACCUEIL -->
+    <div class="page active" id="homePage">
+      <div class="hero">
+        <div class="hero-logo">🧠</div>
+        <h1>QuizMaster Junior</h1>
+        <p>Teste tes connaissances avec des quiz amusants et adaptés à ton âge ! Choisis ta tranche d'âge pour commencer.</p>
+      </div>
+      <h2 class="section-title">👋 Quel âge as-tu ?</h2>
+      <p class="section-subtitle">Sélectionne ta tranche d'âge pour découvrir les quiz adaptés</p>
+      <div class="cards-grid" id="ageCardsGrid">
+        <div class="card card-age-1" data-age="7-9">
+          <span class="card-icon">🧒</span>
+          <div class="card-title">7 – 9 ans</div>
+          <div class="card-desc">Des questions ludiques pour les plus jeunes explorateurs !</div>
+          <span class="card-badge badge-easy">3 niveaux</span>
+        </div>
+        <div class="card card-age-2" data-age="10-12">
+          <span class="card-icon">🧑</span>
+          <div class="card-title">10 – 12 ans</div>
+          <div class="card-desc">Des défis stimulants pour les curieux en herbe !</div>
+          <span class="card-badge badge-medium">3 niveaux</span>
+        </div>
+        <div class="card card-age-3" data-age="13-15">
+          <span class="card-icon">🧑‍🎓</span>
+          <div class="card-title">13 – 15 ans</div>
+          <div class="card-desc">Des questions pointues pour les futurs champions !</div>
+          <span class="card-badge badge-hard">3 niveaux</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: DIFFICULTÉ -->
+    <div class="page" id="difficultyPage">
+      <button class="back-btn" id="diffBackBtn">← Retour</button>
+      <h2 class="section-title" id="diffTitle">Choisis la difficulté</h2>
+      <p class="section-subtitle">Prêt à relever le défi ?</p>
+      <div class="cards-grid" id="diffCardsGrid">
+        <div class="card card-diff-easy" data-difficulty="easy">
+          <span class="card-icon">🌟</span>
+          <div class="card-title">Facile</div>
+          <div class="card-desc">Idéal pour commencer et se mettre en confiance</div>
+          <span class="card-badge badge-easy">20 questions</span>
+        </div>
+        <div class="card card-diff-medium" data-difficulty="medium">
+          <span class="card-icon">⚡</span>
+          <div class="card-title">Moyen</div>
+          <div class="card-desc">Pour ceux qui veulent un vrai challenge</div>
+          <span class="card-badge badge-medium">20 questions</span>
+        </div>
+        <div class="card card-diff-hard" data-difficulty="hard">
+          <span class="card-icon">🔥</span>
+          <div class="card-title">Difficile</div>
+          <div class="card-desc">Seuls les plus malins réussiront !</div>
+          <span class="card-badge badge-hard">20 questions</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: QUIZ -->
+    <div class="page" id="quizPage">
+      <button class="back-btn" id="quizBackBtn">← Quitter le quiz</button>
+      <div class="quiz-header">
+        <div class="quiz-info">
+          <span class="quiz-badge" id="quizBadge">🧒 7-9 ans • Facile</span>
+          <span class="quiz-counter" id="quizCounter">Question 1/20</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="quiz-score-live">
+          Score : <span id="liveScore">0</span> / <span id="liveTotal">0</span>
+        </div>
+      </div>
+      <div class="question-card" id="questionCard">
+        <span class="question-number" id="questionNumber">1</span>
+        <div class="question-text" id="questionText"></div>
+        <div class="choices" id="choicesContainer"></div>
+      </div>
+      <div class="next-btn-container">
+        <button class="next-btn" id="nextBtn">Suivante →</button>
+      </div>
+    </div>
+
+    <!-- PAGE: RÉSULTAT -->
+    <div class="page" id="resultPage">
+      <div class="result-card">
+        <span class="result-icon" id="resultIcon">🏆</span>
+        <div class="result-score" id="resultScore">0/20</div>
+        <div class="result-label">questions correctes</div>
+        <div class="result-bar-container">
+          <div class="result-bar" id="resultBar"></div>
+        </div>
+        <div class="result-message" id="resultMessage"></div>
+        <div class="result-submessage" id="resultSubMessage"></div>
+        <div class="result-buttons">
+          <button class="btn-primary" id="restartBtn">🔄 Recommencer</button>
+          <button class="btn-secondary" id="homeBtn">🏠 Accueil</button>
+        </div>
+      </div>
+      <div class="review-section" id="reviewSection">
+        <h3 class="review-title">📋 Récapitulatif</h3>
+        <div id="reviewList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">© 2025 QuizMaster Junior — Apprends en t'amusant ! 🎉</div>
+
+  <script src="js/config.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/data/questions-7-9.js"></script>
+  <script src="js/data/questions-10-12.js"></script>
+  <script src="js/data/questions-13-15.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/quiz-engine.js"></script>
+  <script src="js/results.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

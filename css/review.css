@@ -1,0 +1,44 @@
+.review-section {
+  margin-top: 40px;
+  text-align: left;
+}
+.review-title {
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 24px;
+  color: var(--dark);
+}
+.review-item {
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  border-left: 5px solid;
+  box-shadow: var(--shadow-sm);
+}
+.review-item.review-correct {
+  border-left-color: var(--success);
+}
+.review-item.review-wrong {
+  border-left-color: var(--danger);
+}
+.review-question {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 6px;
+  color: var(--dark);
+}
+.review-answer {
+  font-size: 14px;
+  color: var(--gray);
+}
+.review-answer span {
+  font-weight: 600;
+}
+.review-answer .correct-ans {
+  color: var(--success);
+}
+.review-answer .wrong-ans {
+  color: var(--danger);
+}

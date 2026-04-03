@@ -1,0 +1,71 @@
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+  border: 3px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+.card-age-1::before { background: linear-gradient(90deg, #FF6B6B, #FFA07A); }
+.card-age-1:hover   { border-color: #FF6B6B; }
+.card-age-2::before { background: linear-gradient(90deg, #6C5CE7, #A29BFE); }
+.card-age-2:hover   { border-color: #6C5CE7; }
+.card-age-3::before { background: linear-gradient(90deg, #00CEC9, #55EFC4); }
+.card-age-3:hover   { border-color: #00CEC9; }
+.card-diff-easy::before   { background: linear-gradient(90deg, #00B894, #55EFC4); }
+.card-diff-easy:hover     { border-color: #00B894; }
+.card-diff-medium::before { background: linear-gradient(90deg, #FDCB6E, #F39C12); }
+.card-diff-medium:hover   { border-color: #FDCB6E; }
+.card-diff-hard::before   { background: linear-gradient(90deg, #E17055, #D63031); }
+.card-diff-hard:hover     { border-color: #E17055; }
+.card-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+}
+.card-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--dark);
+}
+.card-desc {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.5;
+}
+.card-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 12px;
+  color: var(--white);
+}
+.badge-easy   { background: var(--success); }
+.badge-medium { background: var(--warning-dark); }
+.badge-hard   { background: var(--danger); }
